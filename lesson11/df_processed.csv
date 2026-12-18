@@ -1,0 +1,6 @@
+categorical__Gender_Female,categorical__Gender_Male,categorical__Study_Method_Classroom,categorical__Study_Method_Online,numerical__Hours_Studied,Target
+0.0,1.0,0.0,1.0,-1.3112201362143714,0
+1.0,0.0,1.0,0.0,0.09365858115816948,1
+0.0,1.0,0.0,1.0,-0.8429272304235245,0
+1.0,0.0,1.0,0.0,1.4985372985307104,1
+0.0,1.0,0.0,1.0,0.5619514869490164,1

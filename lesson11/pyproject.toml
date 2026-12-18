@@ -1,0 +1,30 @@
+[project]
+name = "lesson11"
+version = "0.1.0"
+description = "Lesson 11 - binary and multiclass classification with PyTorch"
+requires-python = ">=3.12"
+dependencies = [
+    # PyTorch's last macOS x86_64 (Intel) wheel is 2.2.2, and it is compiled
+    # against the NumPy 1.x C API. Pairing it with NumPy >= 2 breaks the
+    # tensor <-> ndarray bridge ("_ARRAY_API not found"), so NumPy stays < 2
+    # for as long as this env has to run on Intel macOS.
+    "numpy<2",
+    "torch>=2.2.2",
+    "torchvision>=0.17.2",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+# Notebooks only - nothing here is importable as a distribution.
+package = false
+
+# Resolve only to versions that actually ship a macOS x86_64 wheel. Without
+# this, uv picks a recent torch that is arm64/linux-only and the sync fails.
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
